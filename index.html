@@ -532,6 +532,21 @@
   }
   .work-kind.client{ color:var(--flag); }
   .work-kind.personal{ color:var(--slate); }
+  .work-kind.buriedsignals{ color:var(--color-text-secondary); }
+
+  /* Buried Signals production credit — a solid black strip across the
+     bottom of the thumbnail (not a small corner badge) so a visitor
+     never mistakes these two projects for in-house Contour Lines work. */
+  .bs-credit-strip{
+    position:absolute; left:0; right:0; bottom:0; z-index:3;
+    display:flex; align-items:center; gap:8px;
+    background:#0D0E0B; padding:8px 12px;
+  }
+  .bs-credit-strip img{ width:20px; height:20px; flex-shrink:0; display:block; }
+  .bs-credit-strip span{
+    font-family:var(--font-mono); font-size:10px; letter-spacing:0.05em; text-transform:uppercase;
+    color:#EDEAE2; white-space:nowrap;
+  }
   .work-item h4{ font-family:var(--font-display); font-size:15.5px; font-weight:400; margin:0; line-height:1.3; }
   .carousel-nav{ display:flex; align-items:center; gap:14px; margin-top:18px; }
   .carousel-nav button{
@@ -1113,7 +1128,7 @@
   .noise-hero-cta-quiet:hover{ color:var(--nh-text); border-color:var(--nh-border); }
   .noise-hero-cta-quiet:focus-visible{ outline:2px solid var(--nh-gold); outline-offset:2px; }
   .noise-hero-mark{
-    width:48px; height:48px; margin-top:40px; display:block; opacity:0.9;
+    width:120px; height:120px; margin-top:40px; display:block; opacity:0.9;
   }
 
   @media (max-width: 768px){
@@ -1242,7 +1257,22 @@
   }
   .cs-kind.client{ color:var(--flag); }
   .cs-kind.personal{ color:var(--slate); }
+  .cs-kind.buriedsignals{ color:var(--color-text-secondary); }
   .cs-kind-date{ color:var(--color-text-secondary); text-transform:none; letter-spacing:0; }
+
+  /* Buried Signals production credit banner inside the case study overlay —
+     explicit attribution so these two projects are never mistaken for
+     work produced under Contour Lines Studio. */
+  .cs-bs-credit{
+    display:flex; align-items:center; gap:12px;
+    background:#0D0E0B; border-radius:8px; padding:12px 16px; margin:0 0 20px;
+  }
+  .cs-bs-credit img{ width:28px; height:28px; flex-shrink:0; display:block; }
+  .cs-bs-credit p{
+    margin:0; font-family:var(--font-mono); font-size:11.5px; line-height:1.5;
+    color:#EDEAE2; letter-spacing:0.01em;
+  }
+  .cs-bs-credit strong{ color:#fff; }
   .cs-title{
     font-family:var(--font-display); font-weight:400; font-size:clamp(1.4rem, 1.9vw, 1.9rem);
     line-height:1.12; margin:0 0 20px;
@@ -1657,6 +1687,44 @@
           <p class="work-kind client">Recipient — Dēmos / Camber Collective</p>
           <h4>Power Scorecard</h4>
           <p class="work-scope">Interactive data framework · 50 states</p>
+        </a>
+        <a href="https://kashmir.buriedsignals.com/" target="_blank" rel="noopener noreferrer" class="work-item" data-case="lines-of-control">
+          <div class="work-thumb">
+            <img class="thumb-img" src="img/work/lines-of-control.jpg" alt="" loading="lazy" onerror="this.remove();">
+            <div class="work-summit" aria-hidden="true"><i></i><b class="r1"></b><b class="r2"></b></div>
+            <svg viewBox="0 0 100 75" class="thumb-art" aria-hidden="true" preserveAspectRatio="none">
+            <line x1="18" y1="60" x2="46" y2="18" stroke="var(--line-strong)" stroke-width="1"/>
+            <line x1="46" y1="18" x2="82" y2="52" stroke="var(--line-strong)" stroke-width="1" opacity="0.6"/>
+            <circle cx="18" cy="60" r="3" fill="var(--slate)"/>
+            <circle cx="46" cy="18" r="3.6" fill="var(--flag)"/>
+            <circle cx="82" cy="52" r="3" fill="var(--slate)"/>
+          </svg>
+            <div class="bs-credit-strip"><img src="img/logos/buried-signals-mark-white-on-black.png" alt="Buried Signals"><span>Produced by Buried Signals</span></div>
+            <div class="hotspot"><button class="hotspot-btn" type="button" aria-label="View outcome"><svg viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="hotspot-panel"><p>A viewer-driven interview format that lets audiences directly question three leading scholars of the Kashmir conflict, rather than follow a single linear broadcast.</p></div></div>
+          </div>
+          <p class="work-kind buriedsignals">Produced by Buried Signals</p>
+          <h4>Lines of Control</h4>
+          <p class="work-scope">Interactive web documentary · Kashmir</p>
+        </a>
+        <a href="https://yemen.buriedsignals.com/" target="_blank" rel="noopener noreferrer" class="work-item" data-case="yemen-tribute">
+          <div class="work-thumb">
+            <img class="thumb-img" src="img/work/yemen-tribute.jpg" alt="" loading="lazy" onerror="this.remove();">
+            <div class="work-summit" aria-hidden="true"><i></i><b class="r1"></b><b class="r2"></b></div>
+            <svg viewBox="0 0 100 75" class="thumb-art" aria-hidden="true" preserveAspectRatio="none">
+            <circle cx="30" cy="38" r="4" fill="var(--flag)"/>
+            <circle cx="52" cy="24" r="2.6" fill="var(--slate)"/>
+            <circle cx="66" cy="48" r="2.6" fill="var(--slate)"/>
+            <circle cx="44" cy="56" r="2.6" fill="var(--slate)"/>
+            <line x1="30" y1="38" x2="52" y2="24" stroke="var(--line-strong)" stroke-width="1" opacity="0.6"/>
+            <line x1="30" y1="38" x2="66" y2="48" stroke="var(--line-strong)" stroke-width="1" opacity="0.6"/>
+            <line x1="30" y1="38" x2="44" y2="56" stroke="var(--line-strong)" stroke-width="1" opacity="0.6"/>
+          </svg>
+            <div class="bs-credit-strip"><img src="img/logos/buried-signals-mark-white-on-black.png" alt="Buried Signals"><span>Produced by Buried Signals</span></div>
+            <div class="hotspot"><button class="hotspot-btn" type="button" aria-label="View outcome"><svg viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="hotspot-panel"><p>A year of open-source investigative research plotted geographically, translating abstract casualty figures into concrete, place-based evidence of coalition strikes on civilian areas.</p></div></div>
+          </div>
+          <p class="work-kind buriedsignals">Produced by Buried Signals</p>
+          <h4>The Yemen Tribute</h4>
+          <p class="work-scope">Digital memorial &amp; investigation · Yemen</p>
         </a>
         <a href="https://storymaps.arcgis.com/stories/ec72c0b13891439399944131ba0784dc" target="_blank" rel="noopener noreferrer" class="work-item" data-case="harvesting-conflict">
           <div class="work-thumb">
@@ -2758,6 +2826,36 @@
             'img/cs/power-scorecard-4.jpg'
           ]
         },
+        'lines-of-control': {
+          kind: 'buriedsignals',
+          client: null,
+          deliveryDate: 'September 2022',
+          title: 'Lines of Control',
+          intro: 'An interactive web documentary about the conflict in Kashmir — one that lets viewers question three leading scholars of the region directly, rather than follow a single linear broadcast.',
+          problem: 'Kashmir’s decades-long conflict resists a single linear summary: a contested history since Partition, geopolitical stakes among three nuclear-armed powers, and the everyday humanitarian toll of prolonged militarization and political restrictions all demand space a conventional documentary format can’t give them at once.',
+          approach: 'Directed and produced by Tom Vaillant and co-directed by anthropologist Mohamad Junaid, the project invites audiences to choose topics and questions as they navigate the experience, unpacking the dispute’s legal and historical roots, communications blackouts, and prospects for peace at their own pace. The piece blends cinema-grade interview footage with three leading scholars — Mohamad Junaid, Ather Zia, and Mona Bhan — archival context, custom web development, and an original score into an atmospheric, chapter-based digital film.',
+          outcome: 'Rather than reducing the dispute to a headline summary, Lines of Control uses interactivity to reflect the complexity of self-determination, loss, and life under siege. Built as a standalone web experience, it bridges rigorous academic scholarship and visual storytelling to give global readers an accessible, deeply contextualized entry point into one of the world’s most protracted and underreported geopolitical crises.',
+          technical: 'Custom web development, cinema-grade video production, original score.',
+          liveUrl: 'https://kashmir.buriedsignals.com/',
+          images: [
+            'img/cs/lines-of-control-1.jpg'
+          ]
+        },
+        'yemen-tribute': {
+          kind: 'buriedsignals',
+          client: null,
+          deliveryDate: 'May 2022',
+          title: 'The Yemen Tribute',
+          intro: 'A historical and humanitarian overview commemorating the Yemeni fallen — pairing accessible historical context with verifiable open-source mapping of coalition strikes on civilian areas.',
+          problem: 'The human cost of the war in Yemen needed documentation that could hold up as both public memorial and investigative record, translating a year of open-source research into something readers could actually place on a map rather than absorb as an abstract casualty count.',
+          approach: 'The project opens with a stark, minimal entry screen that invites visitors to choose their own path: either reading through the historical background of the conflict, or exploring an interactive map of documented attacks. At the core of the experience is a year of open-source investigative research by Hassan Saffiedine, plotted geographically to pinpoint the locations of coalition strikes on civilian areas. The site was designed with restrained editorial pacing and deliberate visual contrast, balancing the urgency of investigative reporting with the solemnity of a public memorial.',
+          outcome: 'By pairing accessible historical context with verifiable open-source mapping, The Yemen Tribute helps readers understand both how Yemen’s protracted civil and regional war unfolded and how its violence has impacted ordinary communities across the country. Recognized with an Awwwards Honorable Mention upon release, the project exemplifies how custom web storytelling and geospatial documentation can preserve accountability and keep overlooked humanitarian crises visible to international audiences.',
+          technical: 'Custom web development, open-source geospatial investigation, editorial design.',
+          liveUrl: 'https://yemen.buriedsignals.com/',
+          images: [
+            'img/cs/yemen-tribute-1.jpg'
+          ]
+        },
         'harvesting-conflict': {
           kind: 'client',
           client: 'Global Rights Compliance',
@@ -2817,7 +2915,19 @@
         if (!data) return false;
         var recipientLine = data.kind === 'client'
           ? '<p class="cs-kind client">Recipient \u2014 ' + escapeHtml(data.client) + (data.deliveryDate ? ' <span class="cs-kind-date">(' + escapeHtml(data.deliveryDate) + ')</span>' : '') + '</p>'
+          : data.kind === 'buriedsignals'
+          ? '<p class="cs-kind buriedsignals">Produced by Buried Signals' + (data.deliveryDate ? ' <span class="cs-kind-date">(' + escapeHtml(data.deliveryDate) + ')</span>' : '') + '</p>'
           : '<p class="cs-kind personal">Personal research project' + (data.deliveryDate ? ' <span class="cs-kind-date">(' + escapeHtml(data.deliveryDate) + ')</span>' : '') + '</p>';
+
+        // Buried Signals productions get an explicit attribution banner
+        // (logo + credit note) so they're never mistaken for Contour
+        // Lines Studio work.
+        var bsCreditHtml = data.kind === 'buriedsignals'
+          ? '<div class="cs-bs-credit">' +
+              '<img src="img/logos/buried-signals-mark-white-on-black.png" alt="Buried Signals">' +
+              '<p>Produced by <strong>Buried Signals</strong>, the studio founded by Tom Vaillant. Featured here with his permission \u2014 Yann worked closely with web developer R\u00e9my Dumas, formerly of Buried Signals, on this project.</p>' +
+            '</div>'
+          : '';
 
         var imagesHtml = data.images && data.images.length
           ? '<div class="cs-images">' +
@@ -2873,6 +2983,7 @@
                 '<div class="cs-text-scroll">' +
                   recipientLine +
                   '<h2 class="cs-title">' + escapeHtml(data.title) + '</h2>' +
+                  bsCreditHtml +
                   introHtml +
                   '<div class="cs-approach">' +
                     '<span class="cs-approach-label">The challenge</span>' +
