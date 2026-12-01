@@ -2609,8 +2609,9 @@
       function drawStatic(){
         readSurfaceColor();
         readLinkColor();
-        ctx.fillStyle = surfaceColor;
-        ctx.fillRect(0, 0, W, H);
+        // Transparent canvas — the section's own background shows through,
+        // so there's never a seam between the canvas and the page around it.
+        ctx.clearRect(0, 0, W, H);
         ctx.lineWidth = 1;
         particles.forEach(function(p){
           var x = p.x, y = p.y;
@@ -2634,13 +2635,26 @@
         canvas.height = Math.floor(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         initParticles();
-        if (reduceMotion) drawStatic();
+        // Resizing the backing buffer always clears it to transparent.
+        // Repaint immediately (static frame if motion is running or will
+        // start shortly, so there's never a blank/stale frame visible
+        // between a layout shift — e.g. the sticky nav engaging — and
+        // the next animation tick).
+        readSurfaceColor();
+        readLinkColor();
+        drawStatic();
       }
       function step(){
         if (!running) return;
+        // Fade existing trails by eating into their alpha channel
+        // (destination-out) rather than painting an opaque color wash —
+        // the canvas stays transparent, so it never reads as a solid
+        // panel against the page background behind it.
+        ctx.globalCompositeOperation = 'destination-out';
         ctx.globalAlpha = 0.045;
-        ctx.fillStyle = surfaceColor;
+        ctx.fillStyle = '#000';
         ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'source-over';
         ctx.globalAlpha = 1;
         ctx.lineWidth = 1;
         for (var i = 0; i < particles.length; i++){
