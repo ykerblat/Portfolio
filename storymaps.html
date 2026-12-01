@@ -88,8 +88,12 @@
   .site-header-wordmark{
     font-family:var(--font-mono); font-size:13px; letter-spacing:0.16em; text-transform:uppercase;
     color:var(--ink); text-decoration:none;
+    display:flex; align-items:center; gap:10px;
   }
   .site-header-wordmark:hover{ color:var(--contour); }
+  .site-header-wordmark-mark{
+    width:24px; height:24px; flex-shrink:0; display:block;
+  }
   .site-header-back{
     font-family:var(--font-mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
     color:var(--color-text-secondary); text-decoration:none;
@@ -257,7 +261,7 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a href="index.html" class="site-header-wordmark">Contour Lines Studio</a>
+    <a href="index.html" class="site-header-wordmark"><img src="img/logos/contour-lines-mark.png" alt="" aria-hidden="true" class="site-header-wordmark-mark">Contour Lines Studio</a>
     <a href="index.html" class="site-header-back" aria-label="Back to studio homepage">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
         <path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -272,7 +276,7 @@
     <div class="wrap">
       <p class="page-intro-eyebrow">World Bank Group / GFDRR / GWSP</p>
       <h1>Immersive Stories Archive</h1>
-      <p>A selection of 15 recent immersive stories (and StoryMaps) produced for the World Bank Group, documenting climate resilience, water security, disaster risk management, and fragile-state challenges across all regions.</p>
+      <p>A selection of 17 recent immersive stories (and StoryMaps) produced for the World Bank Group, documenting climate resilience, water security, disaster risk management, and fragile-state challenges across all regions.</p>
     </div>
   </section>
 
@@ -285,7 +289,7 @@
       </div>
       <div class="filter-bar-inner" role="group" aria-label="Filter by theme">
         <span class="filter-bar-label">Filter</span>
-        <button class="filter-btn is-active" data-filter="all" type="button">All <span aria-hidden="true">(15)</span></button>
+        <button class="filter-btn is-active" data-filter="all" type="button">All <span aria-hidden="true">(17)</span></button>
         <button class="filter-btn" data-filter="water" type="button">Water Security</button>
         <button class="filter-btn" data-filter="urban-flood" type="button">Urban Flood</button>
         <button class="filter-btn" data-filter="drm" type="button">DRM / Resilience</button>
@@ -300,6 +304,52 @@
 
 
       <!-- Story 1 -->
+      <li class="story-tile" data-platform="shorthand" data-themes="drm climate" role="listitem">
+        <a href="https://www.worldbank.org/en/news/immersive-story/2026/12/01/from-response-to-resilience-seven-big-shifts-in-resilience-and-disaster-management"
+           target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="From Response to Resilience: Seven Big Shifts in Resilience and Disaster Management">
+          <div class="story-thumb">
+            <img src="img/storymaps/response-to-resilience.jpg" alt="From Response to Resilience — Seven Big Shifts in Resilience and Disaster Management" loading="lazy">
+            <div class="story-thumb-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M24 8C15.2 8 8 15.2 8 24s7.2 16 16 16 16-7.2 16-16S32.8 8 24 8Z" stroke="currentColor" stroke-width="1.4"/><path d="M16 24c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+            <span class="story-platform">Shorthand</span>
+          </div>
+          <div class="story-meta">
+            <span class="story-date">December 2026</span>
+            <h2 class="story-title">From Response to Resilience: Seven Big Shifts in Resilience and Disaster Management</h2>
+            <div class="story-tags">
+              <span class="story-tag">DRM / Resilience</span>
+              <span class="story-tag">Climate &amp; Environment</span>
+            </div>
+            <p class="story-desc">Marking GFDRR's 20th anniversary, this story traces 20 field stories across seven global shifts in disaster risk management — from risk intelligence and durable infrastructure to nature-based solutions and pre-arranged financing — that have helped 140 countries move from crisis response to long-term resilience.</p>
+          </div>
+        </a>
+      </li>
+
+      <!-- Story 2 -->
+      <li class="story-tile" data-platform="shorthand" data-themes="drm climate" role="listitem">
+        <a href="https://www.worldbank.org/en/news/immersive-story/2026/11/09/ready-for-the-next-shock-emergency-preparedness-and-response"
+           target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Ready for the Next Shock: Emergency Preparedness and Response">
+          <div class="story-thumb">
+            <img src="img/storymaps/ready-for-the-next-shock.jpg" alt="Ready for the Next Shock — Emergency Preparedness and Response" loading="lazy">
+            <div class="story-thumb-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M24 8C15.2 8 8 15.2 8 24s7.2 16 16 16 16-7.2 16-16S32.8 8 24 8Z" stroke="currentColor" stroke-width="1.4"/><path d="M16 24c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+            <span class="story-platform">Shorthand</span>
+          </div>
+          <div class="story-meta">
+            <span class="story-date">November 2026</span>
+            <h2 class="story-title">Ready for the Next Shock: Emergency Preparedness and Response</h2>
+            <div class="story-tags">
+              <span class="story-tag">DRM / Resilience</span>
+              <span class="story-tag">Climate &amp; Environment</span>
+            </div>
+            <p class="story-desc">How the World Bank and GFDRR are helping countries shift from reactive crisis response to proactive emergency preparedness — combining Ready2Respond diagnostics, stronger institutions, and pre-arranged disaster financing — to save lives and protect local economies from escalating climate shocks.</p>
+          </div>
+        </a>
+      </li>
+
+      <!-- Story 3 -->
       <li class="story-tile" data-platform="shorthand" data-themes="urban-flood drm climate" role="listitem">
         <a href="https://www.worldbank.org/en/news/immersive-story/2026/06/03/senegals-journey-to-resilience"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Building a Resilient Future in Senegal">
@@ -322,7 +372,7 @@
         </a>
       </li>
 
-      <!-- Story 2 -->
+      <!-- Story 4 -->
       <li class="story-tile" data-platform="shorthand" data-themes="fcv drm" role="listitem">
         <a href="https://www.worldbank.org/en/news/immersive-story/2026/06/03/disaster-fcv-nexus"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Disaster's Multiplier Effect">
@@ -345,7 +395,7 @@
         </a>
       </li>
 
-      <!-- Story 3 -->
+      <!-- Story 5 -->
       <li class="story-tile" data-platform="shorthand" data-themes="drm climate" role="listitem">
         <a href="https://www.worldbank.org/en/news/immersive-story/2026/06/01/jamaica-disaster-resilience"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Building a Resilient Future in Jamaica">
@@ -369,7 +419,7 @@
         </a>
       </li>
 
-      <!-- Story 4 -->
+      <!-- Story 6 -->
       <li class="story-tile" data-platform="shorthand" data-themes="urban-flood drm climate" role="listitem">
         <a href="https://www.worldbank.org/en/news/immersive-story/2026/04/03/cities-under-water-charting-a-resilient-future-in-an-urbanizing-world"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Cities Under Water">
@@ -392,7 +442,7 @@
         </a>
       </li>
 
-      <!-- Story 5 -->
+      <!-- Story 7 -->
       <li class="story-tile" data-platform="shorthand" data-themes="drm" role="listitem">
         <a href="https://www.worldbank.org/en/news/immersive-story/2026/02/19/resilient-learning-environments-a-global-pathway-to-safer-schools"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Resilient Learning Environments">
@@ -415,7 +465,7 @@
         </a>
       </li>
 
-      <!-- Story 6 -->
+      <!-- Story 8 -->
       <li class="story-tile" data-platform="shorthand" data-themes="water" role="listitem">
         <a href="https://www.worldbank.org/en/news/immersive-story/2025/09/30/global-water-security-and-sanitation-partnership"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Water Works — Benin and Pakistan">
@@ -438,7 +488,7 @@
         </a>
       </li>
 
-      <!-- Story 7 -->
+      <!-- Story 9 -->
       <li class="story-tile" data-platform="arcgis" data-themes="climate drm" role="listitem">
         <a href="https://storymaps.arcgis.com/stories/2c6ae4e418ba47608bc3d71c8a7b490c"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Our Planet, Our Prosperity">
@@ -461,7 +511,7 @@
         </a>
       </li>
 
-      <!-- Story 8 -->
+      <!-- Story 10 -->
       <li class="story-tile" data-platform="arcgis" data-themes="water climate" role="listitem">
         <a href="https://storymaps.arcgis.com/stories/f97e02a6424b4f9f98f144105d060f81"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Treated, Trusted, Tapped — Water Reuse">
@@ -484,7 +534,7 @@
         </a>
       </li>
 
-      <!-- Story 9 -->
+      <!-- Story 11 -->
       <li class="story-tile" data-platform="shorthand" data-themes="urban-flood drm" role="listitem">
         <a href="https://www.worldbank.org/en/news/immersive-story/2025/06/16/gfdrr-engagement-with-tanzania"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="A Decade of Partnership — Tanzania">
@@ -507,7 +557,7 @@
         </a>
       </li>
 
-      <!-- Story 10 -->
+      <!-- Story 12 -->
       <li class="story-tile" data-platform="shorthand" data-themes="climate drm" role="listitem">
         <a href="https://www.worldbank.org/en/news/immersive-story/2024/06/04/climate-resilient-irrigation-game-changers"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Climate-Resilient Irrigation">
@@ -530,7 +580,7 @@
         </a>
       </li>
 
-      <!-- Story 11 -->
+      <!-- Story 13 -->
       <li class="story-tile" data-platform="arcgis" data-themes="water climate" role="listitem">
         <a href="https://storymaps.arcgis.com/stories/438754236b2e41d99c6e88dd0ec14f34"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Closing the Financial Gap — Water Security">
@@ -553,7 +603,7 @@
         </a>
       </li>
 
-      <!-- Story 12 -->
+      <!-- Story 14 -->
       <li class="story-tile" data-platform="arcgis" data-themes="urban-flood drm" role="listitem">
         <a href="https://storymaps.arcgis.com/stories/2b69b33c3c75482b86ec985e1dca6f49"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Head Above Water — São Tomé and Príncipe">
@@ -576,7 +626,7 @@
         </a>
       </li>
 
-      <!-- Story 13 -->
+      <!-- Story 15 -->
       <li class="story-tile" data-platform="shorthand" data-themes="infrastructure climate" role="listitem">
         <a href="https://www.worldbank.org/en/news/immersive-story/2023/12/04/international-development-association-ida-a-catalyst-for-development"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="IDA — A Catalyst for Development">
@@ -598,7 +648,7 @@
         </a>
       </li>
 
-      <!-- Story 14 -->
+      <!-- Story 16 -->
       <li class="story-tile" data-platform="shorthand" data-themes="water climate" role="listitem">
         <a href="https://www.worldbank.org/en/news/immersive-story/2023/09/12/droughts-and-deficits-the-global-impacts"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Droughts and Deficits">
@@ -621,7 +671,7 @@
         </a>
       </li>
 
-      <!-- Story 15 -->
+      <!-- Story 17 -->
       <li class="story-tile" data-platform="shorthand" data-themes="water fcv" role="listitem">
         <a href="https://www.worldbank.org/en/news/immersive-story/2023/04/25/water-security-and-fragility-insights-from-south-sudan"
            target="_blank" rel="noopener noreferrer" class="story-tile-link" aria-label="Water Security and Fragility — South Sudan">

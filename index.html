@@ -245,6 +245,10 @@
   .wordmark{
     font-family:var(--font-mono); font-weight:600; font-size:14px;
     letter-spacing:0.18em; text-transform:uppercase; color:var(--ink);
+    display:flex; align-items:center; gap:10px;
+  }
+  .wordmark-mark{
+    width:26px; height:26px; flex-shrink:0; display:block;
   }
   .navlinks{ display:flex; gap:28px; font-family:var(--font-mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--slate); }
   .navlinks a{ color:inherit; text-decoration:none; padding-bottom:2px; border-bottom:1px solid transparent; }
@@ -681,13 +685,19 @@
   .colophon-lang-note{
     font-family:var(--font-mono); font-size:10px; opacity:0.7; text-transform:lowercase;
   }
-  /* signature block — carries more visual weight than the plain colophon
-     entries above it (serif name, accent rule, icon-paired LinkedIn link)
-     since a signature reads as a person, not a fact in a ledger. */
-  .signature-block{ border-top-color:var(--contour); }
+  /* Signature lives directly under the email line inside Transmission —
+     no divider, no extra top-margin — so it reads as a continuation of
+     that subsection, not a fifth heading-level block of its own. The
+     name keeps a little more presence than the plain address/status
+     lines (via color and letter-spacing) but no longer matches the h4
+     subsection-header treatment, so it can't be mistaken for one. */
+  .signature-block{
+    padding-top:16px; margin-top:16px;
+  }
   .signature-block .signature-name{
-    font-family:var(--font-display); font-size:22px; font-weight:400; font-style:italic;
-    color:var(--color-text-primary); text-transform:none; letter-spacing:0; margin:0 0 4px;
+    font-family:var(--font-mono); font-size:12px; font-weight:600; font-style:normal;
+    letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--color-text-primary); margin:0 0 4px;
   }
   .signature-block .signature-role{
     font-family:var(--font-mono); font-size:11px; letter-spacing:0.05em; text-transform:uppercase;
@@ -695,7 +705,7 @@
   }
   .signature-block .signature-tagline{
     font-family:var(--font-body); font-size:13.5px; letter-spacing:0.01em; text-transform:none;
-    color:var(--color-text-secondary); font-style:italic; margin:0 0 20px;
+    color:var(--color-text-secondary); font-style:italic; margin:0 0 16px;
   }
   .signature-links{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
   .signature-block .signature-link{
@@ -734,6 +744,16 @@
   }
   .send-btn:active:not(:disabled){ transform:scale(0.96); opacity:0.9; }
   .send-btn:disabled{ opacity:0.6; cursor:not-allowed; }
+  .form-actions{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  /* quieter than the primary send button — a text link, not a competing
+     button — since this is an alternative path for people who'd rather
+     book a slot than wait for a reply, not the primary action. */
+  .calendly-link{
+    font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.03em;
+    color:var(--color-link); text-decoration:none; border-bottom:1px solid currentColor;
+    transition:color 0.15s ease;
+  }
+  .calendly-link:hover{ color:var(--contour); }
   .cf-status{
     font-family:var(--font-mono); font-size:12.5px; margin-top:14px; line-height:1.6; min-height:1em;
   }
@@ -1202,10 +1222,15 @@
     position:sticky; top:5vh;
     max-height:90vh;
     display:flex; flex-direction:column;
-    max-width:65ch;
   }
+  /* 65ch reading-width cap lives here, not on the outer sticky container,
+     so it constrains only the actual prose — .cs-link-row is a sibling
+     of this element and needs the column's true full width for Book a
+     call to reach the genuine far right, not just the edge of the
+     capped text block. */
   .cs-text-scroll{
     overflow-y:auto; padding-right:4px; min-height:0; flex:1 1 auto;
+    max-width:65ch;
   }
 
   .cs-kind{
@@ -1269,6 +1294,11 @@
   .cs-link-row{
     flex:0 0 auto; margin-top:0; padding-top:18px; border-top:1px solid var(--line);
     display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    /* break out of the parent's 65ch reading-width cap — that cap exists
+       for prose legibility, but buttons aren't prose, and Book a call
+       needs the column's true full width to actually reach the far
+       right rather than just the far edge of the capped text block. */
+    width:100%; max-width:none;
   }
   /* the live-project link is the primary call to action here — styled as
      a solid button so it reads as more prominent than the copy-link
@@ -1281,6 +1311,22 @@
   }
   .cs-live-link:hover{ opacity:0.9; }
   .cs-live-link:active{ transform:scale(0.97); }
+  /* secondary to the live-project link — an outlined button rather than
+     a plain text link, since booking a call is a genuine call-to-action
+     for a warm lead who just read the whole case study, not a utility
+     action like copy-link. margin-left:auto pushes it to the far right
+     of the row regardless of the other buttons' widths or wrap state. */
+  .cs-calendly-link{
+    font-family:var(--font-mono); font-weight:600; font-size:13px; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--ink); background:transparent; text-decoration:none;
+    padding:12px 20px; border-radius:9px; border:1px solid var(--ink);
+    display:inline-flex; align-items:center; gap:8px;
+    margin-left:auto;
+    transition:transform 0.1s ease, background 0.15s ease;
+  }
+  .cs-calendly-link svg{ width:15px; height:15px; flex-shrink:0; }
+  .cs-calendly-link:hover{ background:rgba(0,0,0,0.04); }
+  .cs-calendly-link:active{ transform:scale(0.97); }
   @media (max-width: 900px){
     .cs-layout{ grid-template-columns:1fr; gap:36px; }
     .cs-text-col-inner{ position:static; max-height:none; display:block; }
@@ -1515,7 +1561,7 @@
   <div class="site-nav-bar" id="site-nav-bar">
     <div class="wrap">
       <nav>
-        <div class="wordmark">Contour Lines</div>
+        <div class="wordmark"><img src="img/logos/contour-lines-mark.png" alt="" aria-hidden="true" class="wordmark-mark">Contour Lines</div>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
           <span></span><span></span><span></span>
         </button>
@@ -2030,7 +2076,10 @@
             <label for="cf-message">Message</label>
             <textarea id="cf-message" name="message" placeholder="Hi Yann, we have five years of rainfall data that no one outside our team has ever seen clearly. Could we talk?" required></textarea>
           </div>
-          <button class="send-btn" type="submit">Send message</button>
+          <div class="form-actions">
+            <button class="send-btn" type="submit">Send message</button>
+            <a href="https://calendly.com/yann-contourlines" target="_blank" rel="noopener noreferrer" class="calendly-link">Or book a call directly &rarr;</a>
+          </div>
           <div id="cf-status" class="cf-status" aria-live="polite"></div>
         </form>
       </div>
@@ -2042,6 +2091,22 @@
         <div class="colophon-section">
           <h4>Transmission</h4>
           <p>Secure envelope: <a href="mailto:yann@contourlines.studio">yann@contourlines.studio</a></p>
+          <div class="signature-block">
+            <p class="signature-name">Yann Kerblat</p>
+            <p class="signature-role">Founder, Contour Lines</p>
+            <p class="signature-tagline">Data Visualization &times; Digital Cartography Studio</p>
+            <div class="signature-links">
+              <a href="https://contourlines.studio/" class="signature-link">contourlines.studio</a>
+              <a href="https://calendly.com/yann-contourlines" target="_blank" rel="noopener noreferrer" class="signature-link signature-link-icon" aria-label="Schedule a call with Yann Kerblat via Calendly">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 7.5h15" stroke="currentColor" stroke-width="1.3"/><path d="M6 2v3M14 2v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.2" cy="11" r="0.9" fill="currentColor"/><circle cx="10" cy="11" r="0.9" fill="currentColor"/><circle cx="12.8" cy="11" r="0.9" fill="currentColor"/><circle cx="7.2" cy="14" r="0.9" fill="currentColor"/></svg>
+                <span>Book a call</span>
+              </a>
+              <a href="https://www.linkedin.com/in/yann-kerblat/" target="_blank" rel="noopener noreferrer" class="signature-link signature-link-icon" aria-label="Yann Kerblat on LinkedIn">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="6.5" cy="6.5" r="1" fill="currentColor"/><path d="M6.5 9v5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M10 14.5V10.8c0-1.1.7-1.8 1.8-1.8s1.7.7 1.7 1.8v3.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M10 9v.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
         </div>
         <div class="colophon-section">
           <h4>Status</h4>
@@ -2053,18 +2118,6 @@
         <div class="colophon-section">
           <h4>Languages</h4>
           <p>EN <span class="colophon-lang-note">(bilingual)</span> &middot; FR <span class="colophon-lang-note">(native)</span></p>
-        </div>
-        <div class="colophon-section signature-block">
-          <p class="signature-name">Yann Kerblat</p>
-          <p class="signature-role">Founder, Contour Lines</p>
-          <p class="signature-tagline">Data Visualization &times; Digital Cartography Studio</p>
-          <div class="signature-links">
-            <a href="https://contourlines.studio/" class="signature-link">contourlines.studio</a>
-            <a href="https://www.linkedin.com/in/yann-kerblat/" target="_blank" rel="noopener noreferrer" class="signature-link signature-link-icon" aria-label="Yann Kerblat on LinkedIn">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="6.5" cy="6.5" r="1" fill="currentColor"/><path d="M6.5 9v5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M10 14.5V10.8c0-1.1.7-1.8 1.8-1.8s1.7.7 1.7 1.8v3.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M10 9v.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-              <span>LinkedIn</span>
-            </a>
-          </div>
         </div>
       </div>
     </div>
@@ -2105,6 +2158,9 @@
     <div class="wrap site-footer-row">
       <p>&copy; Contour Lines &mdash; Yann Kerblat &mdash; Paris &mdash; 2026</p>
       <div class="site-footer-links">
+        <a href="https://calendly.com/yann-contourlines" target="_blank" rel="noopener noreferrer" aria-label="Schedule a call with Yann Kerblat via Calendly">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 7.5h15" stroke="currentColor" stroke-width="1.3"/><path d="M6 2v3M14 2v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.2" cy="11" r="0.9" fill="currentColor"/><circle cx="10" cy="11" r="0.9" fill="currentColor"/><circle cx="12.8" cy="11" r="0.9" fill="currentColor"/><circle cx="7.2" cy="14" r="0.9" fill="currentColor"/></svg>
+        </a>
         <a href="mailto:yann@contourlines.studio" aria-label="Email Yann Kerblat">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 6 10 11.5 17.5 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
         </a>
@@ -2772,6 +2828,14 @@
           ? '<a href="' + escapeHtml(data.liveUrl) + '" target="_blank" rel="noopener noreferrer" class="cs-live-link">View live project \u2192</a>'
           : '';
 
+        // Someone who just read a full case study is a warm lead — offer
+        // a direct scheduling link right here, not only buried back in
+        // the main contact section.
+        var calendlyBtn = '<a href="https://calendly.com/yann-contourlines" target="_blank" rel="noopener noreferrer" class="cs-calendly-link">' +
+          '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 7.5h15" stroke="currentColor" stroke-width="1.3"/><path d="M6 2v3M14 2v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.2" cy="11" r="0.9" fill="currentColor"/><circle cx="10" cy="11" r="0.9" fill="currentColor"/><circle cx="12.8" cy="11" r="0.9" fill="currentColor"/><circle cx="7.2" cy="14" r="0.9" fill="currentColor"/></svg>' +
+          '<span>Book a call</span>' +
+        '</a>';
+
         var technicalHtml = data.technical
           ? '<div class="cs-technical">' +
               '<span class="cs-approach-label">Technical inputs</span>' +
@@ -2806,7 +2870,7 @@
                   '</div>' +
                   technicalHtml +
                 '</div>' +
-                '<div class="cs-link-row">' + (linkHtml || '') + copyBtn + '</div>' +
+                '<div class="cs-link-row">' + (linkHtml || '') + copyBtn + calendlyBtn + '</div>' +
               '</div>' +
             '</div>' +
           '</div>';
